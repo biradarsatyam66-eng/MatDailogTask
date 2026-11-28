@@ -3,7 +3,9 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
+  production: false,
+
+  Base_Url : 'https://for-crud-13bdf-default-rtdb.asia-southeast1.firebasedatabase.app'
 };
 
 /*

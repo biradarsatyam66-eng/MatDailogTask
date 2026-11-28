@@ -1,0 +1,43 @@
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <div class="card">
+            <div class="card-body">
+                <form [formGroup]="postform" (ngSubmit)="onAdd()">
+                    <div class="form-group">
+                        <label for="title" class="font-weight-bold">Title :-</label>
+                        <input 
+                        formControlName="title"
+                        type="text" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="body" class="font-weight-bold">Body :-</label>
+                        <textarea 
+                        formControlName="body"
+                        rows="4" class="form-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userId" class="font-weight-bold">UserID :-</label>
+                        <select 
+                        formControlName="userId"
+                        class="form-control">
+                            <option [value]="val" *ngFor="let val of [1,2,3,4,5,6,7,8,9,10]">{{val}}</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <button 
+                        *ngIf="!isineditmode"
+                        mat-raised-button color="primary" class="btn-block">ADD POST</button>
+
+                        <button 
+                        (click)="onUpdate()"
+                        *ngIf="isineditmode"
+                        mat-raised-button color="accent" type="button" class="btn-block">UPDATE POST</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
