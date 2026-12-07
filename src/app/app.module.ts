@@ -17,12 +17,14 @@ import { AppRoutingModule } from './app.routing.module';
 import { PostDashboardComponent } from './components/post-dashboard/post-dashboard.component';
 import { PostFormComponent } from './components/post-form/post-form.component';
 
-import { HttpClientModule } from '@angular/common/http';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { SinglePostComponent } from './components/single-post/single-post.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { GetconfirmComponent } from './components/getconfirm/getconfirm.component';
 
 import {MatDialogModule} from '@angular/material/dialog'
+import {MatProgressSpinnerModule} from '@angular/material/progress-spinner';
+import { AuthInterceptor } from './servises/auth-intercepter.service';
 
 
 @NgModule({
@@ -49,9 +51,14 @@ import {MatDialogModule} from '@angular/material/dialog'
     AppRoutingModule,
     HttpClientModule,
     ReactiveFormsModule,
-    MatDialogModule
+    MatDialogModule,
+    MatProgressSpinnerModule
   ],
-  providers: [],
+  providers: [{
+    provide:HTTP_INTERCEPTORS,
+    useClass:AuthInterceptor,
+    multi:true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

@@ -1,15 +1,17 @@
+<div class="d-flex justify-content-end">
+    <button 
+    routerLink="add"
+    mat-raised-button color="primary" class="mb-2">Add Post</button>
+</div>
 <div class="row">
-    <div class="col-md-12">
-        <div class="d-flex justify-content-end">
-            <button 
-            routerLink="add"
-            mat-raised-button color="primary" class="mb-2">Add Post</button>
-        </div>
-
+    <div class="col-md-4">
         <ul class="list-group mb-2">
             <li 
             [routerLink]="post.id"
             class="list-group-item" *ngFor="let post of postarr">{{post.title}}</li>
         </ul>
+    </div>
+    <div class="col-md-8">
+        <router-outlet></router-outlet>
     </div>
 </div>

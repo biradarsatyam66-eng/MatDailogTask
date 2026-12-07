@@ -27,12 +27,14 @@
                     </div>
 
                     <div>
-                        <button 
+                        <button  
+                        
                         *ngIf="!isineditmode"
                         mat-raised-button color="primary" class="btn-block">ADD POST</button>
-
+                           
                         <button 
-                        (click)="onUpdate()"
+                        (click)="onUpdate()" 
+                        type="button"
                         *ngIf="isineditmode"
                         mat-raised-button color="accent" type="button" class="btn-block">UPDATE POST</button>
                     </div>

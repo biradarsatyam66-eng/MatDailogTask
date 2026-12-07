@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import { map, Observable, Subject } from 'rxjs';
 import { environment } from 'src/environments/environment';
 import { IPost } from '../interface/post.interface';
 
@@ -12,6 +12,13 @@ export class PostService {
   base_url = environment.Base_Url
 
   Post_url = `${this.base_url}/posts.json`
+
+  deletesubject$ = new Subject();
+
+  createsubject$:Subject<IPost> = new Subject();
+
+  updatesubject$:Subject<IPost> = new Subject()
+
 
   constructor(
     private _http : HttpClient
@@ -36,7 +43,7 @@ export class PostService {
     return singlepost
   }
 
-  createPost(newPost:IPost):Observable<IPost>{
+  createPost(newPost:Omit<IPost, 'id'>):Observable<IPost>{
     return this._http.post<IPost>(this.Post_url,newPost)
   }
 

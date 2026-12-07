@@ -25,15 +25,17 @@ export class PostFormComponent implements OnInit {
   ngOnInit(): void {
     this.CreatePostForm()
 
-    this.editId = this._rout.snapshot.paramMap.get('id')!
-    this._Postservice.fetchsinglepost(this.editId)
-    .subscribe({
-      next:res=>{
-        this.isineditmode = true
-        console.log(res)
-        this.postform.patchValue(res)
-      }
-    })
+    this.editId = this._rout.snapshot.paramMap.get('id')! 
+      if(this.editId){ 
+      this._Postservice.fetchsinglepost(this.editId)
+      .subscribe({
+        next:res=>{
+          this.isineditmode = true ;
+          console.log(res)
+          this.postform.patchValue(res)
+        }
+      })
+    }
   }
 
   
@@ -49,12 +51,14 @@ export class PostFormComponent implements OnInit {
     if(this.postform.invalid){
       this.postform.markAllAsTouched()
     }else{
-      let newpost = this.postform.value
+      let newpost = {...this.postform.value 
+      }
       this._Postservice.createPost(newpost)
       .subscribe({
         next:res=>{
-          console.log(res)
-          this._router.navigate(['Posts'])
+          const createdPost = {...newpost, id:res.name}
+          this._Postservice.createsubject$.next(createdPost)
+          this._router.navigate(['/Posts'])
           this.postform.reset()
         }
       })
@@ -69,8 +73,11 @@ export class PostFormComponent implements OnInit {
       this._Postservice.updatepost(updatepost)
       .subscribe({
         next:res=>{
+          const Updatepost = {...updatepost,id:this.editId}
+          this._Postservice.updatesubject$.next(Updatepost)
           console.log(res)
-          this._router.navigate(['Posts'])
+          this._router.navigate(['Posts']) ; 
+          this.isineditmode = false ;
           this.postform.reset()
         }
       })

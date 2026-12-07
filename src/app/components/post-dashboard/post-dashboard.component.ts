@@ -17,6 +17,27 @@ export class PostDashboardComponent implements OnInit {
 
   ngOnInit(): void {
     this.getPost()
+    this.postService.deletesubject$.subscribe({next:res=>{
+    let getIndex =  this.postarr.findIndex(r=>r.id===res);
+    this.postarr.splice(getIndex,1);
+    }})
+
+    this.postService.createsubject$.subscribe({
+      next:res=>{
+        if(res.id){
+          this.postarr.unshift(res)
+          console.log(res.id);
+        }
+      }
+    })
+
+    this.postService.updatesubject$
+    .subscribe({
+      next:res=>{
+        let getindex = this.postarr.findIndex(i=>i.id === res.id)
+        this.postarr[getindex] = res
+      }
+    })
   }
 
 

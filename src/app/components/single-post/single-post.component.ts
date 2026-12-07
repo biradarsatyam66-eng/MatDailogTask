@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { IPost } from 'src/app/interface/post.interface';
 import { PostService } from 'src/app/servises/post.service';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,6 +17,8 @@ export class SinglePostComponent implements OnInit {
 
   postId !: string
 
+  deleteId !: string
+
   constructor(
     private _postService : PostService,
     private _rout : ActivatedRoute,
@@ -25,13 +27,15 @@ export class SinglePostComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    this.getsinglePost()
+    this._rout.paramMap.subscribe(res =>{
+        this.postId = res.get('id')!
+        this.getsinglePost()
+      })
   }
 
 
   getsinglePost(){
-    this.postId = this._rout.snapshot.paramMap.get('id')!
-    this._postService.fetchsinglepost(this.postId)
+     this._postService.fetchsinglepost(this.postId)
     .subscribe({
       next:res=>{
         this.postObj = res
@@ -41,9 +45,11 @@ export class SinglePostComponent implements OnInit {
 
 
   onDelete(){
-    let deleteId = this._rout.snapshot.paramMap.get('id')!
-    console.log(deleteId);
-    let config = new MatDialogConfig()
+    // let deleteId = this._rout.snapshot.paramMap.get('id')!
+   this._rout.params
+   .subscribe((param:Params) => {
+    this.deleteId=param['id']
+   let config = new MatDialogConfig()
     config.data = 'DO U WANT DELETE THIS POST'
     config.disableClose = true
     config.width = '800px'
@@ -53,14 +59,38 @@ export class SinglePostComponent implements OnInit {
       next:res=>{
         console.log(res)
         if(res){
-          this._postService.DeletePost(this.postId)
+          this._postService.DeletePost(this.deleteId)
           .subscribe(res=>{
             console.log(res)
             this._router.navigate(['Posts'])
+            this._postService.deletesubject$.next(this.deleteId)
+            console.log(this.deleteId);
           })
         }
       }
     })
+   })
+    
+  
+    
+    // let config = new MatDialogConfig()
+    // config.data = 'DO U WANT DELETE THIS POST'
+    // config.disableClose = true
+    // config.width = '800px'
+    // let matref =  this._MatDialog.open(GetconfirmComponent,config)
+    // matref.afterClosed()
+    // .subscribe({
+    //   next:res=>{
+    //     console.log(res)
+    //     if(res){
+    //       this._postService.DeletePost(deleteId)
+    //       .subscribe(res=>{
+    //         console.log(res)
+    //         this._router.navigate(['Posts'])
+    //       })
+    //     }
+    //   }
+    // })
   }
 
 }

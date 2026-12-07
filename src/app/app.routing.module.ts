@@ -7,6 +7,7 @@ import { FairsDashboardComponent } from "./components/fairs-dashboard/fairs-dash
 import { PostDashboardComponent } from "./components/post-dashboard/post-dashboard.component";
 import { SinglePostComponent } from "./components/single-post/single-post.component";
 import { PostFormComponent } from "./components/post-form/post-form.component";
+import { AuthguardGuard } from "./authguard.guard";
 
 const routes : Routes = [
         {
@@ -15,36 +16,44 @@ const routes : Routes = [
         },
         {
             path:'home',
-            component:HomeDashbordComponent
+            component:HomeDashbordComponent,
+            canActivate:[AuthguardGuard]
         },
         {
             path:'users',
-            component:UsersDashboardComponent
+            component:UsersDashboardComponent,
+            canActivate:[AuthguardGuard]
         },
         {
             path:'products',
-            component:ProductsDashboardComponent
+            component:ProductsDashboardComponent,
+            canActivate:[AuthguardGuard]
         },
         {
             path:'fairs',
-            component:FairsDashboardComponent
+            component:FairsDashboardComponent,
+            canActivate:[AuthguardGuard]
         },
         {
             path:'Posts',
-            component:PostDashboardComponent
-        },
-        {
-            path:'Posts/add',
+            component:PostDashboardComponent,
+            canActivate:[AuthguardGuard],
+            children:[
+                 {
+            path:'add',
             component:PostFormComponent
         },
         {
-            path:'Posts/:id/edit',
+            path:':id/edit',
             component:PostFormComponent
         },
         {
-            path:'Posts/:id',
+            path:':id',
             component:SinglePostComponent
         }
+            ]
+        },
+       
     ]
 
 @NgModule({
